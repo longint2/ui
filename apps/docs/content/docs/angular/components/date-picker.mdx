@@ -26,13 +26,17 @@ uiDatePicker
 ├── uiDatePickerTrigger
 ├── uiDatePickerHint
 └── uiDatePickerContent
+    ├── uiCalendarPrevious
+    ├── uiCalendarHeading
+    ├── uiCalendarNext
+    └── uiCalendarGrid
 ```
 
-The input accepts a date, the trigger opens the calendar, and the hint describes the expected format. An empty content part renders a calendar for you.
+The input accepts a date, the trigger opens the calendar, and the hint describes the expected format.
 
-Every [Calendar part](./calendar#composition) also works inside `uiDatePickerContent` and is exported from the Date Picker entry. Write those parts out when you need to add styles, change the layout, or include custom day content.
+Put the [Calendar parts](./calendar#composition) inside `uiDatePickerContent` to show the month and its days. Import them from the Date Picker entry. If you leave the content empty, the dialog opens with nothing inside.
 
-An empty `uiDatePicker` renders the input, trigger, and calendar too. In range mode, it renders an input for each end.
+For the default layout, leave the `uiDatePicker` root empty. It renders the input, trigger, and calendar for you. In range mode, it renders an input for each end.
 
 ## Usage
 
@@ -41,6 +45,10 @@ Import the parts and put them together:
 ```ts
 import { Component } from "@angular/core"
 import {
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
   DatePicker,
   DatePickerContent,
   DatePickerHint,
@@ -51,6 +59,10 @@ import {
 @Component({
   selector: "app-example",
   imports: [
+    CalendarGrid,
+    CalendarHeading,
+    CalendarNext,
+    CalendarPrevious,
     DatePicker,
     DatePickerContent,
     DatePickerHint,
@@ -62,7 +74,12 @@ import {
       <input uiDatePickerInput aria-label="Due date" />
       <button uiDatePickerTrigger>Choose date</button>
       <span uiDatePickerHint></span>
-      <div *uiDatePickerContent></div>
+      <div *uiDatePickerContent>
+        <button uiCalendarPrevious type="button"></button>
+        <h2 uiCalendarHeading></h2>
+        <button uiCalendarNext type="button"></button>
+        <table uiCalendarGrid></table>
+      </div>
     </div>
   `,
 })
